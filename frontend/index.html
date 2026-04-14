@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🛒 Cartzilla - Intelligent E-Commerce</title>
+  <script>
+    // CRITICAL: Check BEFORE anything else loads
+    (function() {
+      const urlParams = new URLSearchParams(window.location.search);
+      if (!urlParams.has('fromSplash')) {
+        // Redirect to splash animation
+        window.location.replace('splash.html?goToApp=true');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-group">
+      <h1>🛒 CARTZILLA</h1>
+      <a class="cart-icon" href="cart.html" title="View cart">
+        🛒 <span id="cartCount" class="cart-count">0</span>
+      </a>
+      <a class="cart-icon" href="analytics.html" title="View analytics" style="background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.35);">
+        Analytics
+      </a>
+    </div>
+    <div class="search-container">
+      <input id="searchInput" type="text" placeholder="Search products, brands, categories..." autocomplete="off" />
+      <ul id="autocomplete" class="autocomplete-list"></ul>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <section class="panel">
+        <h2>✨ Filters</h2>
+        <label>Category</label>
+        <select id="filterCategory"><option value="">All Categories</option></select>
+        
+        <label>Brand</label>
+        <select id="filterBrand"><option value="">All Brands</option></select>
+
+        <label>Sort By</label>
+        <select id="sortBy">
+          <option value="relevance">Relevance</option>
+          <option value="trending">Trending Score</option>
+          <option value="rating">Rating (High → Low)</option>
+          <option value="priceLow">Price (Low → High)</option>
+          <option value="priceHigh">Price (High → Low)</option>
+          <option value="sales">Sales (High → Low)</option>
+        </select>
+
+        <label>Top-K Results</label>
+        <select id="topK">
+          <option value="all">All</option>
+          <option value="3">Top 3</option>
+          <option value="5">Top 5</option>
+          <option value="10">Top 10</option>
+        </select>
+        
+        <label>Price Range</label>
+        <div class="range-row">
+          <input id="priceMin" type="number" placeholder="Min ($)" />
+          <input id="priceMax" type="number" placeholder="Max ($)" />
+        </div>
+        
+        <label>Minimum Rating</label>
+        <input id="ratingMin" type="number" step="0.1" min="0" max="5" placeholder="0.0 - 5.0" />
+        
+        <div class="filter-actions">
+          <button id="applyFilters" class="btn-primary">🔍 Apply Filters</button>
+          <button id="clearFilters" class="btn-secondary" type="button">♻️ Clear</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2> Performance Metrics</h2>
+        <div id="performanceMetrics" class="performance-metrics">
+          <div class="metric-item">
+            <span class="metric-label"> Search Speed:</span>
+            <span id="searchTime" class="metric-value">-- ms</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-label"> Filter Time:</span>
+            <span id="filterTime" class="metric-value">-- ms</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-label"> Ranking Sort:</span>
+            <span id="rankTime" class="metric-value">-- ms</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-label"> Memory Usage:</span>
+            <span id="memoryUsage" class="metric-value">-- MB</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-label"> Cache Hits:</span>
+            <span id="cacheHits" class="metric-value">-- %</span>
+          </div>
+          <div class="metric-item total">
+            <span class="metric-label"> Total Response:</span>
+            <span id="totalTime" class="metric-value">-- ms</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-label"> Products Found:</span>
+            <span id="resultCount" class="metric-value">-- results</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2> Top 3 Recommendations</h2>
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.8rem; font-style: italic;">
+          AI-scored using graph relationships, category match, price similarity &amp; quality
+        </p>
+        <ul id="recommendedList"></ul>
+      </section>
+
+      <section class="panel">
+        <h2>🔥 Trending</h2>
+        <ul id="trendingList"></ul>
+      </section>
+    </aside>
+
+    <section class="content">
+      <section class="product-grid" id="productGrid"></section>
+      <div id="pagination" class="pagination"></div>
+      <section class="panel product-detail hidden" id="productDetail">
+        <h2>Product Details</h2>
+        <div id="detailContent" class="detail-content"></div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>🛒 Powered by Cartzilla - Advanced Data Structures E-Commerce Intelligence Engine</p>
+  </footer>
+
+  <script src="advanced-data-structures.js?v=2"></script>
+  <script src="app.js?v=2"></script>
+</body>
+</html>

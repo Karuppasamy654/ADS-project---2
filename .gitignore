@@ -1,0 +1,27 @@
+# Build artifacts
+build/
+*.exe
+*.pdb
+*.obj
+*.o
+
+# IDE files
+.vscode/settings.json
+.vscode/launch.json
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# Temporary files
+*.tmp
+*.temp
+input.txt
+test_input.txt
+
+# Logs
+*.log
+output.txt
+
+# Node modules (if any)
+node_modules/

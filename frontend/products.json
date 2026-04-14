@@ -1,0 +1,724 @@
+[
+  {
+    "id": 101,
+    "name": "Gaming Laptop",
+    "price": 1299.99,
+    "rating": 4.7,
+    "category": "Electronics",
+    "brand": "HyperTech",
+    "sales": 450,
+    "stock": 7,
+    "trendingScore": 296.56,
+    "reviews": [
+      {"userId": 1, "rating": 5, "comment": "Excellent performance for gaming!", "date": "2024-01-15"},
+      {"userId": 2, "rating": 4, "comment": "Good value for money", "date": "2024-01-20"},
+      {"userId": 3, "rating": 5, "comment": "Best laptop I've ever owned", "date": "2024-02-01"}
+    ],
+    "totalReviews": 3
+  },
+  {
+    "id": 102,
+    "name": "Wireless Mouse",
+    "price": 39.99,
+    "rating": 4.4,
+    "category": "Accessories",
+    "brand": "FlowGear",
+    "sales": 1250,
+    "stock": 10,
+    "trendingScore": 1874.57
+  },
+  {
+    "id": 103,
+    "name": "Noise Cancelling Headphones",
+    "price": 159.99,
+    "rating": 4.6,
+    "category": "Audio",
+    "brand": "AudioSphere",
+    "sales": 760,
+    "stock": 46,
+    "trendingScore": 1081.06,
+    "reviews": [
+      {"userId": 4, "rating": 5, "comment": "Amazing noise cancellation!", "date": "2024-01-18"},
+      {"userId": 5, "rating": 4, "comment": "Great sound quality", "date": "2024-02-05"}
+    ],
+    "totalReviews": 2
+  },
+  {
+    "id": 104,
+    "name": "Laptop Backpack",
+    "price": 63.99,
+    "rating": 4.2,
+    "category": "Bags",
+    "brand": "CarryWell",
+    "sales": 520,
+    "stock": 22,
+    "trendingScore": 768.89,
+    "reviews": [
+      {"userId": 6, "rating": 4, "comment": "Good quality material", "date": "2024-01-22"}
+    ],
+    "totalReviews": 1
+  },
+  {
+    "id": 105,
+    "name": "4K Monitor",
+    "price": 319.99,
+    "rating": 4.8,
+    "category": "Electronics",
+    "brand": "VisionView",
+    "sales": 310,
+    "stock": 50,
+    "trendingScore": 352.74,
+    "reviews": [
+      {"userId": 7, "rating": 5, "comment": "Crystal clear display!", "date": "2024-01-25"},
+      {"userId": 8, "rating": 5, "comment": "Perfect for work", "date": "2024-02-10"}
+    ],
+    "totalReviews": 2
+  },
+  {
+    "id": 106,
+    "name": "Mechanical Keyboard",
+    "price": 95.99,
+    "rating": 4.5,
+    "category": "Accessories",
+    "brand": "FlowGear",
+    "sales": 820,
+    "stock": 35,
+    "trendingScore": 1205.78,
+    "reviews": [
+      {"userId": 9, "rating": 5, "comment": "Best typing experience", "date": "2024-01-28"},
+      {"userId": 10, "rating": 4, "comment": "Good for gaming", "date": "2024-02-12"}
+    ],
+    "totalReviews": 2
+  },
+  {
+    "id": 107,
+    "name": "USB-C Hub",
+    "price": 27.99,
+    "rating": 4.1,
+    "category": "Accessories",
+    "brand": "LinkUp",
+    "sales": 670,
+    "stock": 38,
+    "trendingScore": 993.04,
+    "reviews": [
+      {"userId": 11, "rating": 4, "comment": "Works as expected", "date": "2024-02-01"}
+    ],
+    "totalReviews": 1
+  },
+  {
+    "id": 108,
+    "name": "Office Chair",
+    "price": 199.99,
+    "rating": 4.3,
+    "category": "Furniture",
+    "brand": "ErgoSeat",
+    "sales": 290,
+    "stock": 7,
+    "trendingScore": 359.02,
+    "reviews": [
+      {"userId": 12, "rating": 4, "comment": "Comfortable for long hours", "date": "2024-02-03"}
+    ],
+    "totalReviews": 1
+  },
+  {
+    "id": 109,
+    "name": "Smartphone",
+    "price": 719.99,
+    "rating": 4.7,
+    "category": "Electronics",
+    "brand": "PhoneCraft",
+    "sales": 980,
+    "stock": 12,
+    "trendingScore": 1202.75,
+    "reviews": [
+      {"userId": 13, "rating": 5, "comment": "Excellent camera quality", "date": "2024-01-30"},
+      {"userId": 14, "rating": 5, "comment": "Fast and responsive", "date": "2024-02-08"},
+      {"userId": 15, "rating": 4, "comment": "Good battery life", "date": "2024-02-15"}
+    ],
+    "totalReviews": 3
+  },
+  {
+    "id": 110,
+    "name": "Fitness Tracker",
+    "price": 103.99,
+    "rating": 4.2,
+    "category": "Wearables",
+    "brand": "PulseFit",
+    "sales": 410,
+    "stock": 5,
+    "trendingScore": 578.68,
+    "reviews": [
+      {"userId": 16, "rating": 4, "comment": "Accurate tracking", "date": "2024-02-06"}
+    ],
+    "totalReviews": 1
+  },
+  {
+    "id": 111,
+    "name": "Smartwatch",
+    "price": 183.99,
+    "rating": 4.5,
+    "category": "Wearables",
+    "brand": "WristPro",
+    "sales": 540,
+    "stock": 29,
+    "trendingScore": 749.89,
+    "reviews": [
+      {"userId": 17, "rating": 5, "comment": "Great features", "date": "2024-02-09"},
+      {"userId": 18, "rating": 4, "comment": "Good value", "date": "2024-02-18"}
+    ],
+    "totalReviews": 2
+  },
+  {
+    "id": 112,
+    "name": "Bluetooth Speaker",
+    "price": 71.99,
+    "rating": 4.4,
+    "category": "Audio",
+    "brand": "SoundWave",
+    "sales": 670,
+    "stock": 33,
+    "trendingScore": 982.84,
+    "reviews": [
+      {"userId": 19, "rating": 4, "comment": "Good sound for price", "date": "2024-02-11"}
+    ],
+    "totalReviews": 1
+  },
+  {
+    "id": 113,
+    "name": "Action Camera",
+    "price": 135.99,
+    "rating": 4.3,
+    "category": "Electronics",
+    "brand": "AdventureCam",
+    "sales": 330,
+    "stock": 22,
+    "trendingScore": 457.87,
+    "reviews": [
+      {"userId": 20, "rating": 4, "comment": "Good for adventures", "date": "2024-02-13"}
+    ],
+    "totalReviews": 1
+  },
+  {
+    "id": 114,
+    "name": "Portable Charger",
+    "price": 31.99,
+    "rating": 4.6,
+    "category": "Accessories",
+    "brand": "ChargeMax",
+    "sales": 1200,
+    "stock": 26,
+    "trendingScore": 1799.17,
+    "reviews": [
+      {"userId": 21, "rating": 5, "comment": "Fast charging!", "date": "2024-01-19"},
+      {"userId": 22, "rating": 5, "comment": "Compact and powerful", "date": "2024-02-07"}
+    ],
+    "totalReviews": 2
+  },
+  {
+    "id": 115,
+    "name": "Drone",
+    "price": 399.99,
+    "rating": 4.4,
+    "category": "Electronics",
+    "brand": "SkyHover",
+    "sales": 200,
+    "stock": 48,
+    "trendingScore": 168.36,
+    "reviews": [
+      {"userId": 23, "rating": 4, "comment": "Fun to fly", "date": "2024-02-16"}
+    ],
+    "totalReviews": 1
+  },
+  {
+    "id": 116,
+    "name": "Wireless Earbuds",
+    "price": 119.99,
+    "rating": 4.5,
+    "category": "Audio",
+    "brand": "AudioSphere",
+    "sales": 860,
+    "stock": 28,
+    "trendingScore": 1247.9,
+    "reviews": [
+      {"userId": 24, "rating": 5, "comment": "Excellent sound quality", "date": "2024-02-14"},
+      {"userId": 25, "rating": 4, "comment": "Comfortable fit", "date": "2024-02-20"}
+    ],
+    "totalReviews": 2
+  },
+  {
+    "id": 117,
+    "name": "Gaming Chair",
+    "price": 239.99,
+    "rating": 4.2,
+    "category": "Furniture",
+    "brand": "GameRest",
+    "sales": 420,
+    "stock": 12,
+    "trendingScore": 553.34,
+    "reviews": [
+      {"userId": 26, "rating": 4, "comment": "Good for gaming", "date": "2024-02-17"}
+    ],
+    "totalReviews": 1
+  },
+  {
+    "id": 118,
+    "name": "Smart Light Bulb",
+    "price": 19.99,
+    "rating": 4.1,
+    "category": "Smart Home",
+    "brand": "BrightNest",
+    "sales": 780,
+    "stock": 9,
+    "trendingScore": 1178.72,
+    "reviews": [
+      {"userId": 27, "rating": 4, "comment": "Smart features work well", "date": "2024-02-19"}
+    ],
+    "totalReviews": 1
+  },
+  {
+    "id": 119,
+    "name": "Air Purifier",
+    "price": 143.99,
+    "rating": 4.3,
+    "category": "Home",
+    "brand": "PureAir",
+    "sales": 290,
+    "stock": 15,
+    "trendingScore": 385.95,
+    "reviews": [
+      {"userId": 28, "rating": 4, "comment": "Noticeable difference in air quality", "date": "2024-02-21"}
+    ],
+    "totalReviews": 1
+  },
+  {
+    "id": 120,
+    "name": "Robot Vacuum",
+    "price": 239.99,
+    "rating": 4.4,
+    "category": "Home",
+    "brand": "CleanBot",
+    "sales": 510,
+    "stock": 22,
+    "trendingScore": 692.51,
+    "reviews": [
+      {"userId": 29, "rating": 5, "comment": "Makes cleaning so easy!", "date": "2024-02-22"},
+      {"userId": 30, "rating": 4, "comment": "Good battery life", "date": "2024-02-23"}
+    ],
+    "totalReviews": 2
+  },
+  {
+    "id": 121,
+    "name": "Espresso Machine",
+    "price": 199.99,
+    "rating": 4.6,
+    "category": "Kitchen",
+    "brand": "BrewMaster",
+    "sales": 340,
+    "stock": 36,
+    "trendingScore": 443.58,
+    "reviews": [
+      {"userId": 31, "rating": 5, "comment": "Perfect coffee every time!", "date": "2024-02-24"},
+      {"userId": 32, "rating": 4, "comment": "Great build quality", "date": "2024-02-25"}
+    ],
+    "totalReviews": 2
+  },
+  {
+    "id": 122,
+    "name": "Blender",
+    "price": 71.99,
+    "rating": 4.2,
+    "category": "Kitchen",
+    "brand": "BlendPro",
+    "sales": 610,
+    "stock": 32,
+    "trendingScore": 887.34,
+    "reviews": [
+      {"userId": 33, "rating": 4, "comment": "Powerful motor", "date": "2024-02-26"}
+    ],
+    "totalReviews": 1
+  },
+  {
+    "id": 123,
+    "name": "Electric Kettle",
+    "price": 31.99,
+    "rating": 4.6,
+    "category": "Kitchen",
+    "brand": "HeatWave",
+    "sales": 720,
+    "stock": 30,
+    "trendingScore": 1067.36,
+    "reviews": [
+      {"userId": 34, "rating": 5, "comment": "Boils water quickly", "date": "2024-02-27"},
+      {"userId": 35, "rating": 4, "comment": "Good design", "date": "2024-02-28"}
+    ],
+    "totalReviews": 2
+  },
+  {
+    "id": 124,
+    "name": "Standing Desk",
+    "price": 319.99,
+    "rating": 4.5,
+    "category": "Furniture",
+    "brand": "HeightEase",
+    "sales": 280,
+    "stock": 37,
+    "trendingScore": 299.6,
+    "reviews": [
+      {"userId": 36, "rating": 5, "comment": "Great for posture", "date": "2024-03-01"}
+    ],
+    "totalReviews": 1
+  },
+  {
+    "id": 125,
+    "name": "Fitness Mat",
+    "price": 23.99,
+    "rating": 4.3,
+    "category": "Fitness",
+    "brand": "StretchFit",
+    "sales": 820,
+    "stock": 20,
+    "trendingScore": 1223.15,
+    "reviews": [
+      {"userId": 37, "rating": 4, "comment": "Good grip and thickness", "date": "2024-03-02"}
+    ],
+    "totalReviews": 1
+  },
+  {
+    "id": 126,
+    "name": "Yoga Set",
+    "price": 39.99,
+    "rating": 4.4,
+    "category": "Fitness",
+    "brand": "ZenMotion",
+    "sales": 430,
+    "stock": 30,
+    "trendingScore": 633.54,
+    "reviews": [
+      {"userId": 38, "rating": 4, "comment": "Complete yoga kit", "date": "2024-03-03"}
+    ],
+    "totalReviews": 1
+  },
+  {
+    "id": 127,
+    "name": "Smart Thermostat",
+    "price": 159.99,
+    "rating": 4.5,
+    "category": "Smart Home",
+    "brand": "TempSense",
+    "sales": 260,
+    "stock": 5,
+    "trendingScore": 337.88,
+    "reviews": [
+      {"userId": 39, "rating": 5, "comment": "Saves on electricity bills", "date": "2024-03-04"}
+    ],
+    "totalReviews": 1
+  },
+  {
+    "id": 128,
+    "name": "Wireless Router",
+    "price": 111.99,
+    "rating": 4.4,
+    "category": "Electronics",
+    "brand": "NetFast",
+    "sales": 540,
+    "stock": 43,
+    "trendingScore": 780.64,
+    "reviews": [
+      {"userId": 40, "rating": 4, "comment": "Good range and speed", "date": "2024-03-05"}
+    ],
+    "totalReviews": 1
+  },
+  {
+    "id": 129,
+    "name": "LED Desk Lamp",
+    "price": 47.99,
+    "rating": 4.6,
+    "category": "Home",
+    "brand": "BrightNest",
+    "sales": 390,
+    "stock": 44,
+    "trendingScore": 585.55,
+    "reviews": [
+      {"userId": 41, "rating": 5, "comment": "Perfect lighting for work", "date": "2024-03-06"}
+    ],
+    "totalReviews": 1
+  },
+  {
+    "id": 130,
+    "name": "Gaming Headset",
+    "price": 71.99,
+    "rating": 4.3,
+    "category": "Gaming",
+    "brand": "HyperTech",
+    "sales": 680,
+    "stock": 5,
+    "trendingScore": 994.11,
+    "reviews": [
+      {"userId": 42, "rating": 4, "comment": "Clear audio for gaming", "date": "2024-03-07"}
+    ],
+    "totalReviews": 1
+  },
+  {
+    "id": 131,
+    "name": "Portable SSD",
+    "price": 103.99,
+    "rating": 4.7,
+    "category": "Accessories",
+    "brand": "StoragePro",
+    "sales": 520,
+    "stock": 25,
+    "trendingScore": 742.5,
+    "reviews": [
+      {"userId": 43, "rating": 5, "comment": "Fast transfer speeds", "date": "2024-03-08"},
+      {"userId": 44, "rating": 5, "comment": "Compact and reliable", "date": "2024-03-09"}
+    ],
+    "totalReviews": 2
+  },
+  {
+    "id": 132,
+    "name": "Photo Printer",
+    "price": 119.99,
+    "rating": 4.2,
+    "category": "Electronics",
+    "brand": "PrintJoy",
+    "sales": 180,
+    "stock": 29,
+    "trendingScore": 233.23,
+    "reviews": [
+      {"userId": 45, "rating": 4, "comment": "Good photo quality", "date": "2024-03-10"}
+    ],
+    "totalReviews": 1
+  },
+  {
+    "id": 133,
+    "name": "Smart Doorbell",
+    "price": 119.99,
+    "rating": 4.1,
+    "category": "Smart Home",
+    "brand": "SecureHome",
+    "sales": 260,
+    "stock": 21,
+    "trendingScore": 344.24,
+    "reviews": [
+      {"userId": 46, "rating": 4, "comment": "Clear video quality", "date": "2024-03-11"}
+    ],
+    "totalReviews": 1
+  },
+  {
+    "id": 134,
+    "name": "Air Fryer",
+    "price": 103.99,
+    "rating": 4.5,
+    "category": "Kitchen",
+    "brand": "CrispChef",
+    "sales": 560,
+    "stock": 36,
+    "trendingScore": 810.21,
+    "reviews": [
+      {"userId": 47, "rating": 5, "comment": "Healthy cooking made easy", "date": "2024-03-12"}
+    ],
+    "totalReviews": 1
+  },
+  {
+    "id": 135,
+    "name": "4K TV",
+    "price": 559.99,
+    "rating": 4.8,
+    "category": "Electronics",
+    "brand": "VisionView",
+    "sales": 420,
+    "stock": 28,
+    "trendingScore": 427.88,
+    "reviews": [
+      {"userId": 48, "rating": 5, "comment": "Stunning picture quality", "date": "2024-03-13"},
+      {"userId": 49, "rating": 5, "comment": "Great smart TV features", "date": "2024-03-14"}
+    ],
+    "totalReviews": 2
+  },
+  {
+    "id": 136,
+    "name": "Electric Toothbrush",
+    "price": 47.99,
+    "rating": 4.6,
+    "category": "Beauty",
+    "brand": "SmileBright",
+    "sales": 720,
+    "stock": 50,
+    "trendingScore": 1067.34,
+    "reviews": [
+      {"userId": 50, "rating": 5, "comment": "Teeth feel cleaner", "date": "2024-03-15"}
+    ],
+    "totalReviews": 1
+  },
+  {
+    "id": 137,
+    "name": "Hair Dryer",
+    "price": 39.99,
+    "rating": 4.4,
+    "category": "Beauty",
+    "brand": "GlamFlow",
+    "sales": 510,
+    "stock": 22,
+    "trendingScore": 765.71,
+    "reviews": [
+      {"userId": 51, "rating": 4, "comment": "Fast drying", "date": "2024-03-16"}
+    ],
+    "totalReviews": 1
+  },
+  {
+    "id": 138,
+    "name": "Gaming Console",
+    "price": 399.99,
+    "rating": 4.7,
+    "category": "Gaming",
+    "brand": "NextPlay",
+    "sales": 980,
+    "stock": 32,
+    "trendingScore": 1336.83,
+    "reviews": [
+      {"userId": 52, "rating": 5, "comment": "Amazing gaming experience", "date": "2024-03-17"},
+      {"userId": 53, "rating": 5, "comment": "Great exclusive titles", "date": "2024-03-18"}
+    ],
+    "totalReviews": 2
+  },
+  {
+    "id": 139,
+    "name": "Smart Scale",
+    "price": 55.99,
+    "rating": 4.2,
+    "category": "Fitness",
+    "brand": "PulseFit",
+    "sales": 360,
+    "stock": 38,
+    "trendingScore": 535.73,
+    "reviews": [
+      {"userId": 54, "rating": 4, "comment": "Accurate measurements", "date": "2024-03-19"}
+    ],
+    "totalReviews": 1
+  },
+  {
+    "id": 140,
+    "name": "Camping Tent",
+    "price": 127.99,
+    "rating": 4.4,
+    "category": "Outdoors",
+    "brand": "TrailTrek",
+    "sales": 250,
+    "stock": 28,
+    "trendingScore": 329.98,
+    "reviews": [
+      {"userId": 55, "rating": 4, "comment": "Spacious and waterproof", "date": "2024-03-20"}
+    ],
+    "totalReviews": 1
+  },
+  {
+    "id": 141,
+    "name": "Hiking Backpack",
+    "price": 89.99,
+    "rating": 4.3,
+    "category": "Outdoors",
+    "brand": "TrailTrek",
+    "sales": 380,
+    "stock": 48,
+    "trendingScore": 557.33
+  },
+  {
+    "id": 142,
+    "name": "Water Bottle",
+    "price": 24.99,
+    "rating": 4.7,
+    "category": "Outdoors",
+    "brand": "HydroFlow",
+    "sales": 900,
+    "stock": 10,
+    "trendingScore": 1351.69
+  },
+  {
+    "id": 143,
+    "name": "Electric Scooter",
+    "price": 299.99,
+    "rating": 4.5,
+    "category": "Outdoors",
+    "brand": "UrbanRide",
+    "sales": 270,
+    "stock": 34,
+    "trendingScore": 318.67
+  },
+  {
+    "id": 144,
+    "name": "Pet Camera",
+    "price": 129.99,
+    "rating": 4.2,
+    "category": "Pet",
+    "brand": "PetWatch",
+    "sales": 330,
+    "stock": 47,
+    "trendingScore": 454.57
+  },
+  {
+    "id": 145,
+    "name": "Dog Bed",
+    "price": 69.99,
+    "rating": 4.6,
+    "category": "Pet",
+    "brand": "ComfortPaws",
+    "sales": 630,
+    "stock": 7,
+    "trendingScore": 930.11
+  },
+  {
+    "id": 146,
+    "name": "Car Charger",
+    "price": 29.99,
+    "rating": 4.4,
+    "category": "Automotive",
+    "brand": "DriveLink",
+    "sales": 720,
+    "stock": 28,
+    "trendingScore": 1079.34
+  },
+  {
+    "id": 147,
+    "name": "Dash Cam",
+    "price": 99.99,
+    "rating": 4.3,
+    "category": "Automotive",
+    "brand": "RoadGuard",
+    "sales": 400,
+    "stock": 15,
+    "trendingScore": 570.64
+  },
+  {
+    "id": 148,
+    "name": "Sunglasses",
+    "price": 59.99,
+    "rating": 4.5,
+    "category": "Fashion",
+    "brand": "ShadeLux",
+    "sales": 740,
+    "stock": 26,
+    "trendingScore": 1096.77
+  },
+  {
+    "id": 149,
+    "name": "Leather Wallet",
+    "price": 39.99,
+    "rating": 4.7,
+    "category": "Fashion",
+    "brand": "CityCarry",
+    "sales": 620,
+    "stock": 15,
+    "trendingScore": 923.41
+  },
+  {
+    "id": 150,
+    "name": "Board Game",
+    "price": 34.99,
+    "rating": 4.6,
+    "category": "Toys",
+    "brand": "PlaySphere",
+    "sales": 870,
+    "stock": 38,
+    "trendingScore": 1304.12
+  }
+]

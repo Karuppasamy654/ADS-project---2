@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>📊 Search Analytics - Cartzilla</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .analytics-page {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 3rem;
+    }
+
+    .analytics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+      align-items: stretch;
+      grid-auto-rows: 1fr;
+    }
+
+    .analytics-card {
+      background: var(--bg-glass);
+      backdrop-filter: blur(15px);
+      border: 2px solid var(--border-light);
+      border-radius: 22px;
+      padding: 2.5rem;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+      will-change: transform, box-shadow;
+    }
+
+    .analytics-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-glow), var(--accent-2));
+      background-size: 200% 200%;
+      animation: gradientDrift 6s ease-in-out infinite;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .analytics-card:hover::before {
+      opacity: 0.8;
+    }
+
+    .analytics-card:hover {
+      border-color: var(--accent);
+      box-shadow: 0 20px 50px rgba(147, 51, 234, 0.25), 0 15px 35px rgba(0, 0, 0, 0.4);
+      transform: translateY(-6px);
+      background: var(--bg-glass-hover);
+    }
+
+    .analytics-card h3 {
+      font-size: 1.5rem;
+      color: var(--primary);
+      margin-bottom: 1.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    .analytics-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      flex: 1;
+    }
+
+    .analytics-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.15rem;
+      background: rgba(99, 102, 241, 0.08);
+      border-left: 3px solid var(--primary);
+      border-radius: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .analytics-list li:hover {
+      background: rgba(99, 102, 241, 0.18);
+      transform: translateX(5px);
+    }
+
+    .analytics-item {
+      flex: 1;
+      color: var(--text-primary);
+      font-weight: 500;
+      font-size: 1.05rem;
+    }
+
+    .analytics-count {
+      background: linear-gradient(135deg, var(--primary), var(--primary-hover));
+      color: white;
+      padding: 0.6rem 1.1rem;
+      border-radius: 20px;
+      font-weight: 700;
+      min-width: 62px;
+      text-align: center;
+      font-size: 1.05rem;
+    }
+
+    .no-data {
+      color: var(--text-muted);
+      font-style: italic;
+      justify-content: center;
+      border-left: 3px solid var(--text-muted) !important;
+    }
+
+    .back-button {
+      display: inline-block;
+      margin-bottom: 2rem;
+      padding: 12px 22px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .back-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(59, 130, 246, 0.4);
+    }
+
+    .stats-summary {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .stat-box {
+      background: rgba(59, 130, 246, 0.1);
+      border: 2px solid rgba(59, 130, 246, 0.3);
+      border-radius: 14px;
+      padding: 1.75rem;
+      text-align: center;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
+      position: relative;
+      overflow: hidden;
+      animation: floatUp 0.7s ease-out both;
+    }
+
+    .stat-box::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(700px 220px at 20% 10%, rgba(96,165,250,0.22), transparent 60%),
+                  radial-gradient(700px 220px at 80% 90%, rgba(34,197,94,0.16), transparent 60%);
+      opacity: 0.9;
+      pointer-events: none;
+    }
+
+    .stat-box h4 {
+      color: var(--text-muted);
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 0.5rem;
+      position: relative;
+    }
+
+    .stat-box .value {
+      font-size: 2.4rem;
+      color: color-mix(in srgb, var(--accent) 70%, #ffffff 30%);
+      font-weight: 800;
+      position: relative;
+    }
+
+    .analytics-card {
+      animation: floatUp 0.75s ease-out both;
+    }
+
+    .analytics-card::after {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      border-radius: 16px;
+      background: linear-gradient(90deg, rgba(96,165,250,0.0), rgba(96,165,250,0.35), rgba(59,130,246,0.0));
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
+
+    .analytics-card:hover::after {
+      opacity: 1;
+      animation: borderShimmer 2.8s ease-in-out infinite;
+      background-size: 220% 220%;
+    }
+
+    /* Desktop: keep all sections on one line */
+    @media (min-width: 1200px) {
+      .stats-summary {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .analytics-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-group">
+      <h1>📊 ANALYTICS</h1>
+      <a class="cart-icon" href="cart.html" title="View cart">
+        🛒 <span id="cartCount" class="cart-count">0</span>
+      </a>
+    </div>
+    <div style="flex: 1;"></div>
+  </header>
+
+  <main class="analytics-page">
+    <a href="index.html" class="back-button">← Back to Shopping</a>
+
+    <h2 style="color: #60a5fa; font-size: 1.8rem; margin-bottom: 1rem;">Search Analytics Dashboard</h2>
+    <p style="color: var(--text-muted); margin-bottom: 2rem;">Track user search trends, popular products, and category preferences</p>
+
+    <div class="stats-summary" id="statsSummary">
+      <!-- Stats will be populated here -->
+    </div>
+
+    <div class="analytics-grid">
+      <div class="analytics-card">
+        <h3>🔍 Most Searched Keywords</h3>
+        <ul class="analytics-list" id="keywordsList">
+          <li class="no-data">No searches yet</li>
+        </ul>
+      </div>
+
+      <div class="analytics-card">
+        <h3>👆 Most Clicked Products</h3>
+        <ul class="analytics-list" id="productsList">
+          <li class="no-data">No clicks yet</li>
+        </ul>
+      </div>
+
+      <div class="analytics-card">
+        <h3>📈 Trending Categories</h3>
+        <ul class="analytics-list" id="categoriesList">
+          <li class="no-data">No category views yet</li>
+        </ul>
+      </div>
+
+      <div class="analytics-card">
+        <h3> Top Bought Products</h3>
+        <ul class="analytics-list" id="topBoughtProductsList"></ul>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>📊 Analytics powered by Cartzilla - Advanced E-Commerce Intelligence</p>
+  </footer>
+
+  <script>
+    // Load from localStorage
+    const analyticsKey = 'searchAnalytics';
+    let searchKeywords = new Map();
+    let clickedProducts = new Map();
+    let trendingCategories = new Map();
+    let products = [];
+
+    function loadAnalytics() {
+      try {
+        const saved = localStorage.getItem(analyticsKey);
+        if (saved) {
+          const data = JSON.parse(saved);
+          searchKeywords = new Map(data.searchKeywords || []);
+          clickedProducts = new Map(data.clickedProducts || []);
+          trendingCategories = new Map(data.trendingCategories || []);
+        }
+      } catch (error) {
+        console.warn('Failed to load analytics:', error);
+      }
+
+      try {
+        const productsData = localStorage.getItem('products');
+        if (productsData) {
+          products = JSON.parse(productsData);
+        }
+      } catch (error) {
+        console.warn('Failed to load products:', error);
+      }
+    }
+
+    function getTopItems(map, limit = 10) {
+      return Array.from(map.entries())
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, limit);
+    }
+
+    function formatPrice(value) {
+      return new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(value);
+    }
+
+    function updateAnalyticsDisplay() {
+      const topKeywords = getTopItems(searchKeywords, 10);
+      const topProductIds = getTopItems(clickedProducts, 10);
+      const topCategories = getTopItems(trendingCategories, 10);
+
+      // Update summary stats
+      const searchCount = Array.from(searchKeywords.values()).reduce((a, b) => a + b, 0);
+      const clickCount = Array.from(clickedProducts.values()).reduce((a, b) => a + b, 0);
+      const categoryCount = Array.from(trendingCategories.values()).reduce((a, b) => a + b, 0);
+
+      document.getElementById('statsSummary').innerHTML = `
+        <div class="stat-box">
+          <h4>Total Searches</h4>
+          <div class="value">${searchCount}</div>
+        </div>
+        <div class="stat-box">
+          <h4>Product Clicks</h4>
+          <div class="value">${clickCount}</div>
+        </div>
+        <div class="stat-box">
+          <h4>Unique Keywords</h4>
+          <div class="value">${searchKeywords.size}</div>
+        </div>
+        <div class="stat-box">
+          <h4>Unique Products</h4>
+          <div class="value">${clickedProducts.size}</div>
+        </div>
+      `;
+
+      // Keywords
+      const keywordsList = document.getElementById('keywordsList');
+      keywordsList.innerHTML = topKeywords.length > 0
+        ? topKeywords.map(([keyword, count]) => `
+            <li>
+              <span class="analytics-item">${keyword}</span>
+              <span class="analytics-count">${count}</span>
+            </li>
+          `).join('')
+        : '<li class="no-data">No searches yet</li>';
+
+      // Products
+      const productsList = document.getElementById('productsList');
+      productsList.innerHTML = topProductIds.length > 0
+        ? topProductIds.map(([productId, count]) => {
+            const product = products.find(p => p.id == productId);
+            const name = product ? product.name : `Product #${productId}`;
+            return `
+              <li>
+                <span class="analytics-item">${name}</span>
+                <span class="analytics-count">${count}</span>
+              </li>
+            `;
+          }).join('')
+        : '<li class="no-data">No clicks yet</li>';
+
+      // Categories
+      const categoriesList = document.getElementById('categoriesList');
+      categoriesList.innerHTML = topCategories.length > 0
+        ? topCategories.map(([category, count]) => `
+            <li>
+              <span class="analytics-item">${category}</span>
+              <span class="analytics-count">${count}</span>
+            </li>
+          `).join('')
+        : '<li class="no-data">No category views yet</li>';
+
+      // Top Bought Products (based on sales data)
+      const topBoughtProductsList = document.getElementById('topBoughtProductsList');
+      const topBoughtProducts = products
+        .sort((a, b) => b.sales - a.sales)
+        .slice(0, 10);
+      
+      topBoughtProductsList.innerHTML = topBoughtProducts.length > 0
+        ? topBoughtProducts.map((product, index) => `
+            <li>
+              <span class="analytics-item">
+                ${index === 0 ? '1?' : index === 1 ? '2?' : index === 2 ? '3?' : '  '} ${product.name}
+                <br>
+                <small style="color: var(--text-muted);">
+                  ${product.category} | ${generateStarDisplay(product.rating)} ${product.rating.toFixed(1)}
+                </small>
+              </span>
+              <span class="analytics-count">${product.sales}</span>
+            </li>
+          `).join('')
+        : '<li class="no-data">No products available</li>';
+    }
+
+    function generateStarDisplay(rating) {
+      const fullStars = Math.floor(rating);
+      const hasHalfStar = rating % 1 >= 0.5;
+      let stars = '';
+      
+      for (let i = 0; i < fullStars; i++) {
+        stars += '?';
+      }
+      if (hasHalfStar && fullStars < 5) {
+        stars += '?';
+      }
+      for (let i = fullStars + (hasHalfStar ? 1 : 0); i < 5; i++) {
+        stars += '?';
+      }
+      
+      return stars;
+    }
+
+    // Update cart count
+    function updateCartCount() {
+      const cartKey = 'cartItems';
+      try {
+        const cart = JSON.parse(localStorage.getItem(cartKey) || '[]');
+        const count = cart.reduce((total, item) => total + (item.quantity || 1), 0);
+        document.getElementById('cartCount').textContent = count;
+      } catch (error) {
+        console.warn('Failed to load cart:', error);
+      }
+    }
+
+    // Initialize
+    window.addEventListener('load', () => {
+      loadAnalytics();
+      updateAnalyticsDisplay();
+      updateCartCount();
+
+      // Refresh every 5 seconds
+      setInterval(() => {
+        loadAnalytics();
+        updateAnalyticsDisplay();
+        updateCartCount();
+      }, 5000);
+    });
+  </script>
+</body>
+</html>

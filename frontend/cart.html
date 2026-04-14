@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🛒 Cartzilla - Shopping Cart</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-group">
+      <h1>🛒 CARTZILLA</h1>
+      <a class="cart-icon" href="index.html" title="Continue shopping">
+        🛒 <span id="cartCount" class="cart-count">0</span>
+      </a>
+    </div>
+    <div class="search-container">
+      <input id="searchInput" type="text" placeholder="Search products..." autocomplete="off" />
+      <ul id="autocomplete" class="autocomplete-list"></ul>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="content">
+      <h2>Your Shopping Cart</h2>
+      <div id="cartGrid" class="cart-grid"></div>
+      <div id="cartSummary" class="cart-summary"></div>
+      <div class="cart-actions">
+        <a href="index.html" class="btn-primary">Continue Shopping</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>🛒 Powered by Cartzilla - Advanced Data Structures E-Commerce Intelligence Engine</p>
+  </footer>
+
+  <script src="advanced-data-structures.js?v=2"></script>
+  <script src="app.js?v=2"></script>
+</body>
+</html>
