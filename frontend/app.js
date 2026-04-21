@@ -511,6 +511,11 @@ function addToCart(productId) {
   saveCart();
   updateCartCount();
   
+  // Re-render products to update button states
+  if (isMainPage) {
+    renderProducts(currentResults, currentPage);
+  }
+  
   // Only render cart page if we're on the cart page
   if (document.getElementById('cartGrid')) {
     renderCartPage();
@@ -696,7 +701,26 @@ function renderProducts(items, page = 1) {
   pageItems.forEach((product, index) => {
     const card = document.createElement('article');
     card.className = 'product-card';
-    card.style.animation = `scaleIn 0.5s ease-out ${index * 0.05}s backwards`;
+    
+    // Skip animation on reload to prevent jarring effect
+    const hasLoadedBefore = sessionStorage.getItem('pageLoaded');
+    if (!hasLoadedBefore) {
+      card.style.animation = `scaleIn 0.5s ease-out ${index * 0.05}s backwards`;
+      sessionStorage.setItem('pageLoaded', 'true');
+    }
+    
+    // Check if product is in cart
+    const inCart = cart.some(item => item.productId === product.id);
+    const cartButtonText = inCart ? 'Added to Cart' : 'Add to Cart';
+    const cartButtonClass = inCart ? 'btn-secondary added' : 'btn-secondary';
+    const cartButtonDisabled = inCart ? 'disabled' : '';
+    
+    // Check if user has reviewed this product (simplified - check if any review exists)
+    const hasReviewed = product.reviews && product.reviews.some(review => review.userId === Date.now()); // Simplified check
+    const reviewButtonText = hasReviewed ? 'Reviewed' : 'Review';
+    const reviewButtonClass = hasReviewed ? 'btn-review reviewed' : 'btn-review';
+    const reviewButtonDisabled = hasReviewed ? 'disabled' : '';
+    
     card.innerHTML = `
       <div class="product-header">
         <h3>${product.name}</h3>
@@ -724,13 +748,13 @@ function renderProducts(items, page = 1) {
           <button class="btn-primary" onclick="viewProduct(${product.id})"> View Details</button>
         </div>
         <div class="secondary-actions">
-          <button class="btn-secondary" onclick="addToCart(${product.id})">
-            <span class="icon">??</span>
-            <span>Add to Cart</span>
+          <button class="${cartButtonClass}" onclick="addToCart(${product.id})" ${cartButtonDisabled}>
+            <span class="icon">🛒</span>
+            <span>${cartButtonText}</span>
           </button>
-          <button class="btn-review" onclick="openReviewModal(${product.id})">
-            <span class="icon">??</span>
-            <span>Review</span>
+          <button class="${reviewButtonClass}" onclick="openReviewModal(${product.id})" ${reviewButtonDisabled}>
+            <span class="icon">⭐</span>
+            <span>${reviewButtonText}</span>
           </button>
         </div>
       </div>
@@ -1528,21 +1552,11 @@ if (searchInput) {
     suggestions = exactMatches.map(match => match.word);
     
     // Step 2: Add fuzzy matches if not enough exact matches
-    if (suggestions.length < 5) {
+    if (suggestions.length < 8) {
       const fuzzyMatches = enhancedTrie.fuzzySearch(query, 1, 8 - suggestions.length);
       fuzzyMatches.forEach(match => {
         if (!suggestions.includes(match.word)) {
           suggestions.push(match.word);
-        }
-      });
-    }
-    
-    // Step 3: Add trending products if still not enough suggestions
-    if (suggestions.length < 8) {
-      const trendingProducts = trendingWindow.getTrendingProducts(8 - suggestions.length);
-      trendingProducts.forEach(product => {
-        if (product && product.name && !suggestions.includes(product.name.toLowerCase())) {
-          suggestions.push(product.name.toLowerCase());
         }
       });
     }

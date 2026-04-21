@@ -7,10 +7,12 @@
   <script>
     // CRITICAL: Check BEFORE anything else loads
     (function() {
-      const urlParams = new URLSearchParams(window.location.search);
-      if (!urlParams.has('fromSplash')) {
+      // Use localStorage instead of URL params to avoid file:// security issues
+      const splashShown = localStorage.getItem('cartzilla_splash_shown');
+
+      if (!splashShown) {
         // Redirect to splash animation
-        window.location.replace('splash.html?goToApp=true');
+        window.location.replace('splash.html');
       }
     })();
   </script>

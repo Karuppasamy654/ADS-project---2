@@ -302,8 +302,9 @@
 
     // Redirect to main page after animation
     setTimeout(() => {
-      // Add fromSplash parameter to indicate animation was shown
-      window.location.replace('index.html?fromSplash=true');
+      // Set flag in localStorage to indicate animation was shown
+      localStorage.setItem('cartzilla_splash_shown', 'true');
+      window.location.replace('index.html');
     }, 6000);
   </script>
 </body>
