@@ -4,143 +4,449 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>🛒 Cartzilla - Intelligent E-Commerce</title>
-  <script>
-    // CRITICAL: Check BEFORE anything else loads
-    (function() {
-      // Use localStorage instead of URL params to avoid file:// security issues
-      const splashShown = localStorage.getItem('cartzilla_splash_shown');
-
-      if (!splashShown) {
-        // Redirect to splash animation
-        window.location.replace('splash.html');
-      }
-    })();
-  </script>
   <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* Splash Screen Styles */
+    #splash-screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      background: linear-gradient(135deg, #0f172a 0%, #1a2844 50%, #0f2744 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 3rem;
+      z-index: 9999;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      overflow: hidden;
+    }
+
+    .logo-animation {
+      position: relative;
+      height: 120px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      perspective: 1000px;
+    }
+
+    .letter {
+      font-size: 5rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      opacity: 0;
+      position: relative;
+      display: inline-block;
+      filter: drop-shadow(0 0 20px currentColor);
+    }
+
+    /* C - From Left (Red) */
+    .letter:nth-child(1) {
+      color: #ff4757;
+      animation: slideFromLeft 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    /* A - From Right (Orange) */
+    .letter:nth-child(2) {
+      color: #ffa502;
+      animation: slideFromRight 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      animation-delay: 0.1s;
+    }
+
+    /* R - From Top (Yellow) */
+    .letter:nth-child(3) {
+      color: #ffd93d;
+      animation: slideFromTop 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      animation-delay: 0.2s;
+    }
+
+    /* T - From Bottom (Green) */
+    .letter:nth-child(4) {
+      color: #6bcf7f;
+      animation: slideFromBottom 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      animation-delay: 0.3s;
+    }
+
+    /* Z - From Left (Cyan) */
+    .letter:nth-child(5) {
+      color: #00d4ff;
+      animation: slideFromLeft 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      animation-delay: 0.4s;
+    }
+
+    /* I - From Right (Blue) */
+    .letter:nth-child(6) {
+      color: #3b82f6;
+      animation: slideFromRight 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      animation-delay: 0.5s;
+    }
+
+    /* L - From Top (Purple) */
+    .letter:nth-child(7) {
+      color: #b366ff;
+      animation: slideFromTop 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      animation-delay: 0.6s;
+    }
+
+    /* L - From Bottom (Pink) */
+    .letter:nth-child(8) {
+      color: #ff6ce9;
+      animation: slideFromBottom 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      animation-delay: 0.7s;
+    }
+
+    /* A - From Left (Lime) */
+    .letter:nth-child(9) {
+      color: #adff2f;
+      animation: slideFromLeft 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      animation-delay: 0.8s;
+    }
+
+    @keyframes slideFromLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-150px) rotateY(90deg) scale(0.5);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0) rotateY(0) scale(1);
+      }
+    }
+
+    @keyframes slideFromRight {
+      from {
+        opacity: 0;
+        transform: translateX(150px) rotateY(-90deg) scale(0.5);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0) rotateY(0) scale(1);
+      }
+    }
+
+    @keyframes slideFromTop {
+      from {
+        opacity: 0;
+        transform: translateY(-150px) rotateX(90deg) scale(0.5);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) rotateX(0) scale(1);
+      }
+    }
+
+    @keyframes slideFromBottom {
+      from {
+        opacity: 0;
+        transform: translateY(150px) rotateX(-90deg) scale(0.5);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) rotateX(0) scale(1);
+      }
+    }
+
+    .tagline {
+      font-size: 1.3rem;
+      color: #60a5fa;
+      font-weight: 300;
+      letter-spacing: 3px;
+      opacity: 0;
+      animation: fadeInUp 1s ease-out 3.5s forwards;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .loader {
+      position: absolute;
+      bottom: 60px;
+      opacity: 0;
+      animation: fadeIn 0.5s ease-out 5s forwards;
+    }
+
+    .loader-bar {
+      width: 200px;
+      height: 4px;
+      background: rgba(59, 130, 246, 0.2);
+      border-radius: 2px;
+      overflow: hidden;
+      box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+    }
+
+    .loader-bar::after {
+      content: '';
+      display: block;
+      width: 30%;
+      height: 100%;
+      background: linear-gradient(90deg, #3b82f6, #60a5fa);
+      animation: slideLoader 2s infinite;
+      box-shadow: 0 0 15px #3b82f6;
+    }
+
+    @keyframes slideLoader {
+      0% {
+        transform: translateX(-100%);
+      }
+      50% {
+        transform: translateX(400%);
+      }
+      100% {
+        transform: translateX(-100%);
+      }
+    }
+
+    .loading-text {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      margin-top: 10px;
+      letter-spacing: 2px;
+      opacity: 0;
+      animation: fadeIn 0.5s ease-out 5s forwards;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    .stars {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .star {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: white;
+      border-radius: 50%;
+      opacity: 0.3;
+    }
+
+    /* Main content initially hidden */
+    #main-content {
+      display: none;
+    }
+  </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand-group">
-      <h1>🛒 CARTZILLA</h1>
-      <a class="cart-icon" href="cart.html" title="View cart">
-        🛒 <span id="cartCount" class="cart-count">0</span>
-      </a>
-      <a class="cart-icon" href="analytics.html" title="View analytics" style="background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.35);">
-        Analytics
-      </a>
+  <!-- Splash Screen -->
+  <div id="splash-screen">
+    <div class="stars" id="starfield"></div>
+    
+    <div class="logo-animation">
+      <span class="letter">C</span>
+      <span class="letter">A</span>
+      <span class="letter">R</span>
+      <span class="letter">T</span>
+      <span class="letter">Z</span>
+      <span class="letter">I</span>
+      <span class="letter">L</span>
+      <span class="letter">L</span>
+      <span class="letter">A</span>
     </div>
-    <div class="search-container">
-      <input id="searchInput" type="text" placeholder="Search products, brands, categories..." autocomplete="off" />
-      <ul id="autocomplete" class="autocomplete-list"></ul>
+
+    <div class="tagline">Intelligent Shopping Experience</div>
+
+    <div class="loader">
+      <div class="loader-bar"></div>
+      <div class="loading-text">INITIALIZING ENGINE...</div>
     </div>
-  </header>
+  </div>
 
-  <main class="layout">
-    <aside class="sidebar">
-      <section class="panel">
-        <h2>✨ Filters</h2>
-        <label>Category</label>
-        <select id="filterCategory"><option value="">All Categories</option></select>
-        
-        <label>Brand</label>
-        <select id="filterBrand"><option value="">All Brands</option></select>
+  <!-- Main Content -->
+  <div id="main-content">
+    <header class="topbar">
+      <div class="brand-group">
+        <h1>🛒 CARTZILLA</h1>
+        <a class="cart-icon" href="cart.html" title="View cart">
+          🛒 <span id="cartCount" class="cart-count">0</span>
+        </a>
+        <a class="cart-icon" href="analytics.html" title="View analytics" style="background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.35);">
+          Analytics
+        </a>
+      </div>
+      <div class="search-container">
+        <input id="searchInput" type="text" placeholder="Search products, brands, categories..." autocomplete="off" />
+        <ul id="autocomplete" class="autocomplete-list"></ul>
+      </div>
+    </header>
 
-        <label>Sort By</label>
-        <select id="sortBy">
-          <option value="relevance">Relevance</option>
-          <option value="trending">Trending Score</option>
-          <option value="rating">Rating (High → Low)</option>
-          <option value="priceLow">Price (Low → High)</option>
-          <option value="priceHigh">Price (High → Low)</option>
-          <option value="sales">Sales (High → Low)</option>
-        </select>
+    <main class="layout">
+      <aside class="sidebar">
+        <section class="panel">
+          <h2>✨ Filters</h2>
+          <label>Category</label>
+          <select id="filterCategory"><option value="">All Categories</option></select>
+          
+          <label>Brand</label>
+          <select id="filterBrand"><option value="">All Brands</option></select>
 
-        <label>Top-K Results</label>
-        <select id="topK">
-          <option value="all">All</option>
-          <option value="3">Top 3</option>
-          <option value="5">Top 5</option>
-          <option value="10">Top 10</option>
-        </select>
-        
-        <label>Price Range</label>
-        <div class="range-row">
-          <input id="priceMin" type="number" placeholder="Min ($)" />
-          <input id="priceMax" type="number" placeholder="Max ($)" />
-        </div>
-        
-        <label>Minimum Rating</label>
-        <input id="ratingMin" type="number" step="0.1" min="0" max="5" placeholder="0.0 - 5.0" />
-        
-        <div class="filter-actions">
-          <button id="applyFilters" class="btn-primary">🔍 Apply Filters</button>
-          <button id="clearFilters" class="btn-secondary" type="button">♻️ Clear</button>
-        </div>
+          <label>Sort By</label>
+          <select id="sortBy">
+            <option value="relevance">Relevance</option>
+            <option value="trending">Trending Score</option>
+            <option value="rating">Rating (High → Low)</option>
+            <option value="priceLow">Price (Low → High)</option>
+            <option value="priceHigh">Price (High → Low)</option>
+            <option value="sales">Sales (High → Low)</option>
+          </select>
+
+          <label>Top-K Results</label>
+          <select id="topK">
+            <option value="all">All</option>
+            <option value="3">Top 3</option>
+            <option value="5">Top 5</option>
+            <option value="10">Top 10</option>
+          </select>
+          
+          <label>Price Range</label>
+          <div class="range-row">
+            <input id="priceMin" type="number" placeholder="Min ($)" />
+            <input id="priceMax" type="number" placeholder="Max ($)" />
+          </div>
+          
+          <label>Minimum Rating</label>
+          <input id="ratingMin" type="number" step="0.1" min="0" max="5" placeholder="0.0 - 5.0" />
+          
+          <div class="filter-actions">
+            <button id="applyFilters" class="btn-primary">🔍 Apply Filters</button>
+            <button id="clearFilters" class="btn-secondary" type="button">♻️ Clear</button>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2> Performance Metrics</h2>
+          <div id="performanceMetrics" class="performance-metrics">
+            <div class="metric-item">
+              <span class="metric-label"> Search Speed:</span>
+              <span id="searchTime" class="metric-value">-- ms</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-label"> Filter Time:</span>
+              <span id="filterTime" class="metric-value">-- ms</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-label"> Ranking Sort:</span>
+              <span id="rankTime" class="metric-value">-- ms</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-label"> Memory Usage:</span>
+              <span id="memoryUsage" class="metric-value">-- MB</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-label"> Cache Hits:</span>
+              <span id="cacheHits" class="metric-value">-- %</span>
+            </div>
+            <div class="metric-item total">
+              <span class="metric-label"> Total Response:</span>
+              <span id="totalTime" class="metric-value">-- ms</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-label"> Products Found:</span>
+              <span id="resultCount" class="metric-value">-- results</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2> Top 3 Recommendations</h2>
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.8rem; font-style: italic;">
+            AI-scored using graph relationships, category match, price similarity &amp; quality
+          </p>
+          <ul id="recommendedList"></ul>
+        </section>
+
+        <section class="panel">
+          <h2>🔥 Trending</h2>
+          <ul id="trendingList"></ul>
+        </section>
+      </aside>
+
+      <section class="content">
+        <section class="product-grid" id="productGrid"></section>
+        <div id="pagination" class="pagination"></div>
+        <section class="panel product-detail hidden" id="productDetail">
+          <h2>Product Details</h2>
+          <div id="detailContent" class="detail-content"></div>
+        </section>
       </section>
+    </main>
 
-      <section class="panel">
-        <h2> Performance Metrics</h2>
-        <div id="performanceMetrics" class="performance-metrics">
-          <div class="metric-item">
-            <span class="metric-label"> Search Speed:</span>
-            <span id="searchTime" class="metric-value">-- ms</span>
-          </div>
-          <div class="metric-item">
-            <span class="metric-label"> Filter Time:</span>
-            <span id="filterTime" class="metric-value">-- ms</span>
-          </div>
-          <div class="metric-item">
-            <span class="metric-label"> Ranking Sort:</span>
-            <span id="rankTime" class="metric-value">-- ms</span>
-          </div>
-          <div class="metric-item">
-            <span class="metric-label"> Memory Usage:</span>
-            <span id="memoryUsage" class="metric-value">-- MB</span>
-          </div>
-          <div class="metric-item">
-            <span class="metric-label"> Cache Hits:</span>
-            <span id="cacheHits" class="metric-value">-- %</span>
-          </div>
-          <div class="metric-item total">
-            <span class="metric-label"> Total Response:</span>
-            <span id="totalTime" class="metric-value">-- ms</span>
-          </div>
-          <div class="metric-item">
-            <span class="metric-label"> Products Found:</span>
-            <span id="resultCount" class="metric-value">-- results</span>
-          </div>
-        </div>
-      </section>
-
-      <section class="panel">
-        <h2> Top 3 Recommendations</h2>
-        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.8rem; font-style: italic;">
-          AI-scored using graph relationships, category match, price similarity &amp; quality
-        </p>
-        <ul id="recommendedList"></ul>
-      </section>
-
-      <section class="panel">
-        <h2>🔥 Trending</h2>
-        <ul id="trendingList"></ul>
-      </section>
-    </aside>
-
-    <section class="content">
-      <section class="product-grid" id="productGrid"></section>
-      <div id="pagination" class="pagination"></div>
-      <section class="panel product-detail hidden" id="productDetail">
-        <h2>Product Details</h2>
-        <div id="detailContent" class="detail-content"></div>
-      </section>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <p>🛒 Powered by Cartzilla - Advanced Data Structures E-Commerce Intelligence Engine</p>
-  </footer>
+    <footer class="footer">
+      <p>🛒 Powered by Cartzilla - Advanced Data Structures E-Commerce Intelligence Engine</p>
+    </footer>
+  </div>
 
   <script src="advanced-data-structures.js?v=2"></script>
   <script src="app.js?v=2"></script>
+  
+  <script>
+    // Splash screen animation and transition
+    document.addEventListener('DOMContentLoaded', function() {
+      // Generate random stars in background
+      const starfield = document.getElementById('starfield');
+      for (let i = 0; i < 50; i++) {
+        const star = document.createElement('div');
+        star.className = 'star';
+        star.style.left = Math.random() * 100 + '%';
+        star.style.top = Math.random() * 100 + '%';
+        star.style.opacity = Math.random() * 0.5 + 0.1;
+        star.style.animation = `twinkle ${2 + Math.random() * 3}s infinite`;
+        starfield.appendChild(star);
+      }
+
+      // Add twinkle animation
+      const style = document.createElement('style');
+      style.textContent = `
+        @keyframes twinkle {
+          0%, 100% { opacity: 0.1; }
+          50% { opacity: 0.7; }
+        }
+      `;
+      document.head.appendChild(style);
+
+      // Transition to main content after animation
+      setTimeout(() => {
+        const splashScreen = document.getElementById('splash-screen');
+        const mainContent = document.getElementById('main-content');
+        
+        // Fade out splash screen
+        splashScreen.style.transition = 'opacity 0.5s ease-out';
+        splashScreen.style.opacity = '0';
+        
+        // Show main content after fade out
+        setTimeout(() => {
+          splashScreen.style.display = 'none';
+          mainContent.style.display = 'block';
+          
+          // Trigger any initialization that needs to happen after splash
+          if (window.initApp) {
+            window.initApp();
+          }
+        }, 500);
+      }, 6000); // Match the animation duration from splash.html
+    });
+  </script>
 </body>
 </html>
