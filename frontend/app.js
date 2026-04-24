@@ -24,16 +24,20 @@ function initializeAdvancedDataStructures() {
   });
   
   // Build similarity edges for better recommendations
-  productGraph.buildSimilarityEdges(0.5);
+  productGraph.buildSimilarityEdges(0.3);
   
   // Build enhanced trie with frequency ranking
   products.forEach(product => {
-    // Insert product name and keywords
-    enhancedTrie.insert(product.name, product.id);
+    // Insert individual words from product name for better search
+    product.name.toLowerCase().split(' ').forEach(word => {
+      if (word.length > 2) { // avoid very short words
+        enhancedTrie.insert(word, product.id);
+      }
+    });
     
     // Also insert category and brand for better autocomplete
-    enhancedTrie.insert(product.category, product.id);
-    enhancedTrie.insert(product.brand, product.id);
+    enhancedTrie.insert(product.category.toLowerCase(), product.id);
+    enhancedTrie.insert(product.brand.toLowerCase(), product.id);
   });
   
   // Initialize price heap for trending products
@@ -208,6 +212,13 @@ async function loadProducts() {
   }
 
   products = normalizeProducts(products);
+  
+  // Initialize trending with top 5 by sales
+  trending = products.sort((a, b) => b.sales - a.sales).slice(0, 5).map(p => p.id);
+  
+  // Initialize recommendations with top 3 by rating
+  recommendations = products.sort((a, b) => b.rating - a.rating).slice(0, 3).map(p => p.id);
+  
   // Cache for analytics.html (best effort)
   try {
     localStorage.setItem('products', JSON.stringify(products));
@@ -234,6 +245,14 @@ async function loadProducts() {
   if (isCartPage) {
     renderCartPage();
   }
+
+  // Hide splash screen and show main content after loading
+  setTimeout(() => {
+    const splash = document.getElementById('splash-screen');
+    const main = document.getElementById('main-content');
+    if (splash) splash.style.display = 'none';
+    if (main) main.style.display = 'block';
+  }, 5500); // Wait for splash animation to complete
 }
 
 function buildProductMap() {
@@ -1346,9 +1365,9 @@ function applySearch(page = 1) {
       }).filter(p => p !== null);
     }
     
-    // STEP 3: Fuzzy search with Levenshtein distance if no exact matches
+    // Step 2: Fuzzy search with Levenshtein distance if no exact matches
     if (searchResults.length === 0) {
-      const fuzzyMatches = enhancedTrie.fuzzySearch(query, 2, 20);
+      const fuzzyMatches = enhancedTrie.fuzzySearch(query, 4, 20);
       searchResults = fuzzyMatches.map(match => {
         const product = productMap.get(match.products[0]);
         return product || null;
@@ -1362,6 +1381,15 @@ function applySearch(page = 1) {
     if (!Array.isArray(searchResults)) {
       searchResults = [];
     }
+  }
+  
+  // Fallback search if still no results
+  if (searchResults.length === 0 && query) {
+    searchResults = products.filter(product =>
+      product.name.toLowerCase().includes(query) ||
+      product.category.toLowerCase().includes(query) ||
+      product.brand.toLowerCase().includes(query)
+    );
   }
   
   const searchTime = performance.now() - searchStart;
@@ -1406,7 +1434,7 @@ function applySearch(page = 1) {
   
   // Build similarity graph for better recommendations
   if (filtered.length > 0) {
-    productGraph.buildSimilarityEdges(0.6);
+    productGraph.buildSimilarityEdges(0.4);
   }
 
   // Final safety check - ensure filtered is an array before sorting
@@ -1452,23 +1480,12 @@ function applySearch(page = 1) {
     return scoreB - scoreA;
   });
 
-  // Use Max Heap for top-K selection
+  // Apply top-K selection from the already sorted filtered results
   const topKNum = topKValue === 'all' ? null : parseInt(topKValue, 10);
   let ranked = filtered;
   
   if (Number.isFinite(topKNum) && topKNum > 0) {
-    // Insert all into heap and extract top-K
-    filtered.forEach(product => {
-      priceHeap.insert(product, scoreA);
-    });
-    
-    ranked = [];
-    for (let i = 0; i < topKNum && priceHeap.size > 0; i++) {
-      const maxItem = priceHeap.extractMax();
-      if (maxItem) {
-        ranked.push(maxItem.value);
-      }
-    }
+    ranked = filtered.slice(0, topKNum);
   }
 
   const rankTime = performance.now() - rankStart;
@@ -1543,23 +1560,22 @@ if (searchInput) {
       return;
     }
     
-    // ENHANCED AUTOCOMPLETE USING ADVANCED TRIE
-    const qLen = query.length;
+    // ENHANCED AUTOCOMPLETE SHOWING PRODUCT NAMES
     let suggestions = [];
     
-    // Step 1: Get exact prefix matches with frequency ranking
-    const exactMatches = enhancedTrie.search(query, 8);
-    suggestions = exactMatches.map(match => match.word);
-    
-    // Step 2: Add fuzzy matches if not enough exact matches
-    if (suggestions.length < 8) {
-      const fuzzyMatches = enhancedTrie.fuzzySearch(query, 1, 8 - suggestions.length);
-      fuzzyMatches.forEach(match => {
-        if (!suggestions.includes(match.word)) {
-          suggestions.push(match.word);
+    // Find products whose name, category, or brand contains the query
+    products.forEach(product => {
+      if (product.name.toLowerCase().includes(query) ||
+          product.category.toLowerCase().includes(query) ||
+          product.brand.toLowerCase().includes(query)) {
+        if (!suggestions.includes(product.name)) {
+          suggestions.push(product.name);
         }
-      });
-    }
+      }
+    });
+    
+    // Limit to 8 suggestions
+    suggestions = suggestions.slice(0, 8);
     
     // Clear and populate enhanced autocomplete
     autocomplete.innerHTML = '';
@@ -1705,11 +1721,17 @@ function updateTrendingAndRecommendationsFromSearch(searchResults) {
     }
   });
   
-  // Update recommendations based on first search result
+  // Update recommendations based on first search result using graph
   if (searchResults.length > 0) {
     const firstProduct = searchResults[0];
-    const recommendedProducts = getRecommendations(firstProduct, products, 3);
-    recommendations = recommendedProducts.map(p => p.id);
+    let recs = productGraph.getRecommendations(firstProduct.id, 3);
+    if (recs.length === 0) {
+      // Fallback to simple recommendations
+      const recommendedProducts = getRecommendations(firstProduct, products, 3);
+      recommendations = recommendedProducts.map(p => p.id);
+    } else {
+      recommendations = recs.map(r => r.product.id);
+    }
   }
   
   updateRecommendationAndTrending();
